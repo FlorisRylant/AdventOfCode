@@ -3,10 +3,16 @@ indices = 1:6;
 positie = 1;
 verschuiving = [0 0 0 0 0 1; 1 0 0 0 0 0; 0 1 0 0 0 0; 0 0 1 0 0 0; 0 0 0 1 0 0; 0 0 0 0 1 0];
 
-gegevens = 'ryogbv' - 'a' + 1;
+gegevens = 'roygbv' - 'a' + 1;
+gegevens = gegevens' == volgorde; % maakt een array met de positie van de gegevenstekens
+
 totaal = 0;
-nieuw = 0;
-for c = gegevens
-    nieuw = disp(indices(volgorde==c));
-    totaal = totaal + mod(nieuw-positie-1, 5);
+stappen = [1 0 0 0 0 0; gegevens];
+
+for i = 1:size(gegevens, 1)
+    verschil = stappen(i+1, :) - stappen(i, :);
+    verschil = verschil * [1:6]';
+    verschil = mod(verschil-1, 6) + 1;
+    totaal = totaal + verschil;
 end
+disp(totaal)
