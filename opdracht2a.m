@@ -1,6 +1,5 @@
 volgorde = 'roygbv' - 'a' + 1;
 indices = 1:6;
-positie = 1;
 verschuiving = [0 0 0 0 0 1; 1 0 0 0 0 0; 0 1 0 0 0 0; 0 0 1 0 0 0; 0 0 0 1 0 0; 0 0 0 0 1 0];
 
 gegevens = 'roygbv' - 'a' + 1;
