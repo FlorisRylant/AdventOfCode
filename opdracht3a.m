@@ -1,4 +1,4 @@
-A = readmatrix("data3.csv");
+A = readmatrix("data3full.csv");
 
 totaal = 0;
 for rij = 1:size(A, 1)-1
