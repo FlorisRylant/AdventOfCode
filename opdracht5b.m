@@ -55,8 +55,33 @@ function [out] = bewerken(in, i)
     end
 end
 
-tester = 1:10;
-tester = tester';
-for i = 0:9
-    bewerken(tester, i)
+maxN = 10000;
+allnums = 0:maxN-1;
+allnums = allnums';
+oldAccessible = zeros(maxN, 1); % geeft steeds weer of getal 1 eronder maakbaar is
+newAccessible = oldAccessible;
+newAccessible(1) = 1;
+n = 1;
+ronde = 1;
+while ~all(newAccessible==oldAccessible) || ronde<3 % blijven gaan zolang er iets verandert
+    disp(ronde)
+    if all(newAccessible==oldAccessible)
+        ronde = ronde + 1;
+    else
+        ronde = 1;
+    end
+    for i = 1:9
+        oldAccessible = newAccessible; % even oldAccessible overschrijven
+        accessed = allnums(oldAccessible==1); % alle cijfers die je als input kunt gebruiken
+        results = unique(bewerken(accessed, i)); % de unieke resultaten van die inputs met bewerking i
+        results = results(results<maxN); % checkt dat ze op het scherm passen
+        newAccessible = zeros(maxN, 1); % newAccessible voorbereiden
+        newAccessible(results+1) = 1; % alle getallen die bereikt zijn in newAccessible steken
+        newAccessible = max(newAccessible, oldAccessible); % combineren
+    end
+    n = n + 1;
 end
+bereikt = allnums(newAccessible==1);
+disp(bereikt)
+sum(bereikt)
+sum(newAccessible)
