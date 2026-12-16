@@ -1,0 +1,1 @@
+A = readlines("data7full.txt")
