@@ -9,11 +9,11 @@ fullRange = fullRange';
 connecties = zeros(1681, 4);
 consGevonden = ones(1681, 1); % zegt van alles de positie die ingevuld kan worden
 
+% tabel maken met in elke rij de connecties van id i en de 4 erna
 for i = 1:size(A, 1)
     for col = 1:4
         n = A(i, col+1);
         m = A(i, 1);
-        fprintf("positie %d en %d zijn verbonden\n", m, n)
         if n>0
             if ~any(connecties(m, :)==n)
                 connecties(m, consGevonden(m)) = n;
@@ -26,4 +26,23 @@ for i = 1:size(A, 1)
         end
     end
 end
-disp([fullRange connecties])
+
+hoekjes = fullRange(consGevonden==3); % 4 hoeken
+afstanden = ones(1681, 4)*10000; % afstand tot elk hoekje, eerst op 50
+
+for i = 1:4
+    afstanden(hoekjes(i), i) = 1;
+end
+
+n = 1;
+while ~any(sum(afstanden==40, 2)==4) && n<10 % blijven gaan zolang er geen [40, 40, 40, 40] is
+    n = n+1;
+    disp(sum( afstanden<100, "all"))
+    for i = 1:1681
+        buurAfstanden = afstanden(connecties(i), :)+1;
+        buurAfstanden = [buurAfstanden; afstanden(i, :)];
+        afstanden(i, :) = min(buurAfstanden, [], 1);
+    end
+    disp(sum( afstanden<100, "all"))
+    disp(" ")
+end
