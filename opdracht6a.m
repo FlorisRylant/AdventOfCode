@@ -28,21 +28,22 @@ for i = 1:size(A, 1)
 end
 
 hoekjes = fullRange(consGevonden==3); % 4 hoeken
-afstanden = ones(1681, 4)*10000; % afstand tot elk hoekje, eerst op 50
+afstanden = ones(1681, 4)*100; % afstand tot elk hoekje, eerst op 50
 
 for i = 1:4
     afstanden(hoekjes(i), i) = 1;
 end
 
 n = 1;
-while ~any(sum(afstanden==40, 2)==4) && n<10 % blijven gaan zolang er geen [40, 40, 40, 40] is
+while ~any(sum(afstanden==41, 2)==4) % blijven gaan zolang er geen [40, 40, 40, 40] is
     n = n+1;
-    disp(sum( afstanden<100, "all"))
     for i = 1:1681
-        buurAfstanden = afstanden(connecties(i), :)+1;
+        buren = connecties(i, :);
+        buren = buren(buren>0);
+        buurAfstanden = afstanden(buren', :)+1;
         buurAfstanden = [buurAfstanden; afstanden(i, :)];
         afstanden(i, :) = min(buurAfstanden, [], 1);
     end
-    disp(sum( afstanden<100, "all"))
-    disp(" ")
 end
+disp(n)
+disp(fullRange(sum(afstanden==41, 2)==4))
