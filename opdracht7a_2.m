@@ -1,0 +1,56 @@
+A = char(unique(readlines("data7full.txt")));
+a = size(A, 1);
+keys = strings(1000, 1);
+coords = zeros(1000, 3); % derde coordinaat is nul of een, afhankelijk van of het gevonden is
+usedHint = zeros(a, 1); % onthoudt of de hint gebruikt is
+
+n = 1;
+while ~all(usedHint) && n<5000
+    i = mod(n, a)+1;
+    %fprintf("Loop %d (hint %d): ", n, i)
+    %disp(A(i, :))
+
+    % checken of die hint al gebruikt is
+    if usedHint(i)
+       %disp("  -> al gebruikt!")
+       n = n + 1;
+       continue
+    end
+    
+    spaties = [0 find(A(i, :)==' ') size(A(i, :), 2)];
+    key1 = A(i, 1:spaties(2)-1);
+    if contains(A(i, :), "at")
+        if any(keys==key1)
+        %    fprintf("%s al bepaald, skip!\n", key1)
+            n = n + 1;
+            continue
+        end
+        coordLocation = find(keys=="",1);
+        newCoords = A(i, spaties(4)+1:spaties(5)-1);
+        newCoords = split(string(newCoords), ",");
+        coords(coordLocation, :) = [str2num(newCoords(1)) str2num(newCoords(2)) 1];
+        keys(coordLocation) = key1;
+        fprintf(" -> absolute verwijzing naar %s (%d)\n", key1, coordLocation)
+    elseif contains(A(i, :), "from")
+        key2 = A(i, spaties(5)+1:spaties(6)-1);
+        if ~xor(any(keys==key1), any(keys==key2))
+            fprintf("%s en %s zijn geven geen nuttige info\n", key1, key2)
+            n = n + 1;
+            continue
+        end
+        offset = A(i, spaties(3)+1:spaties(4)-1);
+        offset = split(string(offset), ",");
+        coordLocation = find(keys=="",1);        
+        if any(keys==key1) % als de eerste er al inzit wordt de tweede bepaald
+            keys(coordLocation) = key2;
+            baseCoords = coords(find(keys==key1, 1));
+            coords(coordLocation, :) = baseCoords - [str2num(offset(1)) str2num(offset(2)) 0];
+        else
+            keys(coordLocation) = key1;
+            baseCoords = coords(find(keys==key2, 1));
+            coords(coordLocation, :) = baseCoords + [str2num(offset(1)) str2num(offset(2)) 0];
+        end
+        fprintf("%s en %s bepalen elkaar\n", key1, key2)
+    end
+    n = n+1;
+end
