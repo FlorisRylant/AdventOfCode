@@ -5,9 +5,13 @@ keys = strings(1000, 1);
 coords = zeros(1000, 3); % derde coordinaat is nul of een, afhankelijk van of het gevonden is
 usedHint = zeros(a, 1); % onthoudt of de hint gebruikt is
 
-n = 1;
-while ~all(usedHint) && n<50000
-    i = mod(n, a)+1;
+n = 0;
+while ~all(usedHint) && n<500000
+    teTesten = find(usedHint==0);
+    j = mod(n, size(teTesten, 1))+1;
+    i = teTesten(j);
+    % disp(size(teTesten, 1))
+    % disp(i)
     %fprintf("Loop %d (hint %d): ", n, i)
     %disp(A(i, :))
 
@@ -68,9 +72,9 @@ while ~all(usedHint) && n<50000
             coords(coordLocation, :) = 2 * coords(find(keys==key1, 1), :) - coords(find(keys==key2, 1), :); % funky wiskunde
             disp(key3)
             usedHint(i) = 1;
-        elseif any(keys==key1) && ~any(keys==key2) && any(keys==key3) % 3e onbepaald
+        elseif any(keys==key1) && ~any(keys==key2) && any(keys==key3) % 2e onbepaald
             keys(coordLocation) = key2;
-            coords(coordLocation, :) = 2 * coords(find(keys==key1, 1), :) - coords(find(keys==key3, 1), :); % funky wiskunde
+            coords(coordLocation, :) = 2 * coords(find(keys==key1, 1), :) - coords(find(keys==key3, 1), :);
             disp(key2)
             usedHint(i) = 1;
         end
